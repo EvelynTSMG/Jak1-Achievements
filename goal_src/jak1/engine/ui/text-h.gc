@@ -841,6 +841,145 @@
   (egg-christmas #x180a)
   (egg-christmas-desc #x180b)
 
+  ; achievements
+  (ach-steel      #x1c00) ; Steel Yourself
+  (ach-steel-desc #x1c01) ; Complete the game without taking damage.
+
+  (ach-steel-plant      #x1c02) ; Steel Yourself: Jungle Plant
+  (ach-steel-plant-desc #x1c03) ; Defeat the Jungle Plant without taking damage.
+  (ach-steel-klaww      #x1c04) ; Steel Yourself: Klaww
+  (ach-steel-klaww-desc #x1c05) ; Defeat Klaww without taking damage.
+  (ach-steel-robot      #x1c06) ; Steel Yourself: Precursor Robot
+  (ach-steel-robot-desc #x1c07) ; Defeat the Precursor Robot without taking damage.
+
+  (ach-broke          #x1c08) ; Going Broke
+  (ach-broke-desc     #x1c09) ; Complete the game without collecting any precursor orbs.
+  (ach-broke-max      #x1c0a) ; Going Completely Broke
+  (ach-broke-max-desc #x1c0b) ; Obtain 86 Power Cells without collecting any precursor orbs.
+
+  (ach-bound            #x1c0c) ; Ground-Bound
+  (ach-bound-desc       #x1c0d) ; Complete the game in 20 jumps or less
+  (ach-bound-hundo      #x1c0e) ; Ground-Bound Completionist
+  (ach-bound-hundo-desc #x1c0f) ; Achieve 100% completion in 50 jumps or less
+
+  (ach-speedrun-1          #x1c10) ; Going Fast
+  (ach-speedrun-1-desc     #x1c11) ; Complete the game in under 2 hours.
+  (ach-speedrun-2          #x1c12) ; Going Faster
+  (ach-speedrun-2-desc     #x1c13) ; Complete the game in under 1.5 hours.
+  (ach-speedrun-hundo      #x1c14) ; Completing Fast
+  (ach-speedrun-hundo-desc #x1c15) ; Achieve 100% completion in under 2 hours.
+
+  (ach-gr-broke      #x1c16) ; Going Broke - Geyser Rock
+  (ach-gr-broke-desc #x1c17) ; Obtain all Power Cells in Geyser Rock without collecting any precursor orbs in it.
+  (ach-gr-bound      #x1c18) ; Ground-Bound - Geyser Rock
+  (ach-gr-bound-desc #x1c19) ; Obtain all Power Cells in Geyser Rock in 5 jumps or less.
+  (ach-gr-walk       #x1c1a) ; Climb High
+  (ach-gr-walk-desc  #x1c1b) ; Obtain all Power Cells in Geyser Rock through only walking and single jumps.
+
+  (ach-sb-broke        #x1c1c) ; Going Broke - Sentinel Beach
+  (ach-sb-broke-desc   #x1c1d) ; Obtain all Power Cells in Sentinel Beach without collecting any precursor orbs in it.
+  (ach-sb-bound        #x1c1e) ; Ground-Bound - Sentinel Beach
+  (ach-sb-bound-desc   #x1c1f) ; Obtain all Power Cells in Sentinel Beach in 5 jumps or less.
+  (ach-sb-pelican      #x1c20) ; Pelican Hunt
+  (ach-sb-pelican-desc #x1c21) ; Obtain the Pelican's Power Cell without racing it.
+
+  (ach-fj-broke         #x1c22) ; Going Broke - Forbidden Jungle
+  (ach-fj-broke-desc    #x1c23) ; Obtain all Power Cells in Forbidden Jungle without collecting any precursor orbs in it.
+  (ach-fj-bound         #x1c24) ; Ground-Bound - Forbidden Jungle
+  (ach-fj-bound-desc    #x1c25) ; Obtain all Power Cells in Forbidden Jungle in 5 jumps or less.
+  (ach-fj-fish-200      #x1c26) ; Profishient Caster
+  (ach-fj-fish-200-desc #x1c27) ; Catch 200 pounds of fish without missing a single one.
+  (ach-fj-fish-300      #x1c28) ; Fishing Afishionado
+  (ach-fj-fish-300-desc #x1c29) ; Catch 300 pounds of fish in the Fisherman's Challenge without missing a single one.
+  (ach-fj-fish-500      #x1c2a) ; Gilling Machine
+  (ach-fj-fish-500-desc #x1c2b) ; Catch 500 pounds of fish in the Fisherman's Challenge.
+  (ach-fj-fish-700      #x1c2c) ; Overkrill
+  (ach-fj-fish-700-desc #x1c2d) ; Catch 700 pounds of fish in the Fisherman's Challenge.
+
+  (ach-mi-broke       #x1c2e) ; Going Broke - Misty Island
+  (ach-mi-broke-desc  #x1c2f) ; Obtain all Power Cells in Misty Island without collecting any precursor orbs in it.
+  (ach-mi-bound       #x1c30) ; Ground-Bound - Misty Island
+  (ach-mi-bound-desc  #x1c31) ; Obtain all Power Cells in Misty Island in 5 jumps or less.
+  (ach-mi-muse        #x1c32) ; No Time For Musing
+  (ach-mi-muse-desc   #x1c33) ; Catch the Muse before it runs away.
+  (ach-mi-cannon      #x1c34) ; Finding Your Own Way
+  (ach-mi-cannon-desc #x1c35) ; Climb up to the cannon on Misty Island without using the ramp.
+
+  (ach-fc-broke      #x1c36) ; Going Broke - Fire Canyon
+  (ach-fc-broke-desc #x1c37) ; Obtain all Power Cells in Fire Canyon without collecting any precursor orbs in it.
+  (ach-fc-bound      #x1c38) ; Ground-Bound - Fire Canyon
+  (ach-fc-bound-desc #x1c39) ; Obtain all Power Cells in Fire Canyon in 5 jumps or less.
+  (ach-fc-heat       #x1c3a) ; Need for Heat
+  (ach-fc-heat-desc  #x1c3b) ; Drive through Fire Canyon without collecting any cooling balloons.
+
+  (ach-rv-swamp      #x1c3c) ; Sharkproof
+  (ach-rv-swamp-desc #x1c3d) ; Swim to Boggy Swamp without fixing the pontoons.
+
+  (ach-lpc-broke      #x1c3e) ; Going Broke - Lost Precursor City
+  (ach-lpc-broke-desc #x1c3f) ; Obtain all Power Cells in Lost Precursor City without collecting any precursor orbs in it.
+  (ach-lpc-bound      #x1c40) ; Ground-Bound - Lost Precursor City
+  (ach-lpc-bound-desc #x1c41) ; Obtain all Power Cells in Lost Precursor City in 5 jumps or less.
+  (ach-lpc-match      #x1c42) ; Careful Matcher
+  (ach-lpc-match-desc #x1c43) ; Match the platform colors through only walking and single jumps.
+
+  (ach-bs-broke       #x1c44) ; Going Broke - Boggy Swamp
+  (ach-bs-broke-desc  #x1c45) ; Obtain all Power Cells in Boggy Swamp without collecting any precursor orbs in it.
+  (ach-bs-bound       #x1c46) ; Ground-Bound - Boggy Swamp
+  (ach-bs-bound-desc  #x1c47) ; Obtain all Power Cells in Boggy Swamp in 5 jumps or less.
+  (ach-bs-ambush      #x1c48) ; Mud Wrestling
+  (ach-bs-ambush-desc #x1c49) ; Complete the ambush in Boggy Swamp without using yellow eco.
+
+  (ach-pb-broke       #x1c4a) ; Going Broke - Precursor Basin
+  (ach-pb-broke-desc  #x1c4b) ; Obtain all Power Cells in Precursor Basin without collecting any precursor orbs in it.
+  (ach-pb-bound       #x1c4c) ; Ground-Bound - Precursor Basin
+  (ach-pb-bound-desc  #x1c4d) ; Obtain all Power Cells in Precursor Basin in 5 jumps or less.
+  (ach-pb-plants      #x1c4e) ; Panacea
+  (ach-pb-plants-desc #x1c4f) ; Cure the Dark Eco Infected Plants in a single use of the green eco vent.
+  (ach-pb-race-1      #x1c50) ; Reckless Driving
+  (ach-pb-race-1-desc #x1c51) ; Complete the Purple Precusor Rings Race without slowing down.
+  (ach-pb-race-2      #x1c52) ; Reckless Racing
+  (ach-pb-race-2-desc #x1c53) ; Complete the Blue Precursor Rings Race without slowing down.
+
+  (ach-mp-broke      #x1c54) ; Going Broke - Mountain Pass
+  (ach-mp-broke-desc #x1c55) ; Obtain all Power Cells in Mountain Pass without collecting any precursor orbs in it.
+  (ach-mp-bound      #x1c56) ; Ground-Bound - Mountain Pass
+  (ach-mp-bound-desc #x1c57) ; Obtain all Power Cells in Mountain Pass in 5 jumps or less.
+  (ach-mp-race       #x1c58) ; You're Too Slow
+  (ach-mp-race-desc  #x1c59) ; Win the race in Mountain Pass with at least five seconds to spare.
+
+  (ach-sc-broke      #x1c5a) ; Going Broke - Spider Cave
+  (ach-sc-broke-desc #x1c5b) ; Obtain all Power Cells in Spider Cave without collecting any precursor orbs in it.
+  (ach-sc-bound      #x1c5c) ; Ground-Bound - Spider Cave
+  (ach-sc-bound-desc #x1c5d) ; Obtain all Power Cells in Spider Cave in 5 jumps or less.
+  (ach-sc-dark       #x1c5e) ; One with the Dark
+  (ach-sc-dark-desc  #x1c5f) ; Reach the end of Dark Cave without activating any light crystals.
+
+  (ach-sm-broke       #x1c60) ; Going Broke - Snowy Mountain
+  (ach-sm-broke-desc  #x1c61) ; Obtain all Power Cells in Snowy Mountain without collecting any precursor orbs in it.
+  (ach-sm-bound       #x1c62) ; Ground-Bound - Snowy Mountain
+  (ach-sm-bound-desc  #x1c63) ; Obtain all Power Cells in Snowy Mountain in 5 jumps or less.
+  (ach-sm-shield      #x1c64) ; Shield Breaker
+  (ach-sm-shield-desc #x1c65) ; Defeat a Shield Lurker without using red eco.
+
+  (ach-lt-broke      #x1c66) ; Going Broke - Lava Tube
+  (ach-lt-broke-desc #x1c67) ; Obtain all Power Cells in Lava Tube without collecting any precursor orbs in it.
+  (ach-lt-bound      #x1c68) ; Ground-Bound - Lava Tube
+  (ach-lt-bound-desc #x1c69) ; Obtain all Power Cells in Lava Tube in 5 jumps or less.
+  (ach-lt-heat       #x1c6a) ; Heated Driving
+  (ach-lt-heat-desc  #x1c6b) ; Reach the end of Lava Tube without slowing down.
+
+  (ach-gmc-broke      #x1c6c) ; Going Broke - Gol & Maia's Citadel
+  (ach-gmc-broke-desc #x1c6d) ; Obtain all Power Cells in Gol & Maia's Citadel without collecting any precursor orbs in it.
+  (ach-gmc-bound      #x1c6e) ; Ground-Bound - Gol & Maia's Citadel
+  (ach-gmc-bound-desc #x1c6f) ; Obtain all Power Cells in Gol & Maia's Citadel in 5 jumps or less.
+
+  (ach-egg-christmas            #x1c70) ; Slip and Slide
+  (ach-egg-christmas-desc       #x1c71) ; Complete the game with the Christmas easter egg permanently enabled.
+  (ach-egg-christmas-hundo      #x1c72) ; Spread the Cheer
+  (ach-egg-christmas-hundo-desc #x1c73) ; Achieve 100% completion with the Christmas easter egg permanently enabled.
+  (ach-egg-christmas-fast       #x1c74) ; The Christmas Express
+  (ach-egg-christmas-fast-desc  #x1c75) ; Complete the game in under 2.5 hours with the Christmas easter egg permanently enabled.
+
   ;; mod text mod-base-change
   (pad-triangle #x2000)
   (pad-circle #x2001)
