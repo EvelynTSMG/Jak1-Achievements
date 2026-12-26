@@ -530,6 +530,22 @@
   )
 )
 
+(defun ach-count-complete ()
+  (let ((count 0))
+    (dotimes (i (-> *achievements* length))
+      (when (-> *achievements* i unlocked?)
+        (+! count 1)
+      )
+    )
+
+    count
+  )
+)
+
+(defun ach-count-max ()
+  (-> *achievements* length)
+)
+
 (defun ach-unlock ((id ach-id))
   (when (not (-> *achievements* (the-as int id) failed?))
     (set! (-> *achievements* (the-as int id) unlocked?) #t)

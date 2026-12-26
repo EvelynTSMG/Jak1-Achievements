@@ -2997,6 +2997,14 @@
             (return #f)
           )
 
+          (when (and
+            (nonzero? (-> options (-> progress option-index) achievement))
+            (eq? (-> *achievements* (-> options (-> progress option-index) achievement) prog-type) (ach-type instant))
+          )
+            (sound-play "cursor-options")
+            (return #f)
+          )
+
           (cond
             ((not (-> progress selected-option))
               ;; no option already selected.
@@ -3849,6 +3857,51 @@
 (defmethod draw-options ((obj progress) (arg0 int) (arg1 int) (arg2 float))
   "common logic for drawing options menus."
   (let ((options (-> *options-remap* (-> obj display-state))))
+    (when (= (-> obj display-state) (progress-screen achievements))
+      (let* (
+        (complete (ach-count-complete))
+        (total (ach-count-max))
+        (font (new 'stack 'font-context
+            *font-default-matrix*
+            (the int
+              (+ *PC-PERCENT-X-ADJUST*
+                (-
+                  425.0
+                  (the float
+                    (if (< complete 10)
+                      93
+                      80
+                    )
+                  )
+                )
+                -409.0
+                (-> obj particles 2 init-pos x)
+                (* 0.8 (the float (-> obj left-x-offset)))
+              )
+            )
+            188
+            0.0
+            (font-color default)
+            (font-flags shadow kerning middle middle-vert)
+          )
+        )
+      )
+        (set! (-> font width) (the float 160))
+        (set! (-> font height) (the float 22))
+        (set! (-> font scale) 1.9)
+        (set! (-> font color) (font-color progress-percent))
+
+        (format (clear *temp-string*) "~2D/~2D" complete total)
+        (print-game-text
+          *temp-string*
+          font
+          #f
+          128
+          22
+        )
+      )
+    )
+
     (when options
       ;; this menu has options to draw omg
       (let* ((line-amt (if (> (length options) PROGRESS_PC_PAGE_HEIGHT) (1- PROGRESS_PC_PAGE_HEIGHT) (length options)))
@@ -4299,7 +4352,7 @@
                   ; So we need to scale it down to fit within the same amount of lines!
                   ; Sorry 4x3 users
                   (let ((scale (/ (-> *pc-settings* aspect-ratio) (/ 16.0 9.0))))
-                    (set-scale! desc-ctx (* 0.6 scale arg2))
+                    (set-scale! desc-ctx (* 0.6 scale 0.85))
                   )
 
                   (print-game-text option-desc desc-ctx #f 128 30)
@@ -4447,7 +4500,6 @@
               (progress-screen settings-title)
               (progress-screen title)
               (progress-screen sound-settings)
-              (progress-screen mod-settings)
               (progress-screen easter-egg-options)
               (progress-screen game-ps2-options)
               (progress-screen resolution)
@@ -4464,12 +4516,16 @@
             (((progress-screen speedrun-options)) (hide-progress-icons) (draw-notice-screen self) (draw-options self 155 25 0.65))
             (((progress-screen camera-options)
               (progress-screen checkpoint-select)
-              (progress-screen achievements)
+              (progress-screen mod-settings)
               (progress-screen speedrun-il-options)
               (progress-screen speedrun-cat-ext-options))
              ;; camera options lines are a bit too big
              (hide-progress-icons)
              (draw-options self 115 25 0.65))
+            (((progress-screen achievements))
+              (hide-progress-icons)
+              (draw-options self 115 25 0.52)
+            )
             (((progress-screen input-options)
               (progress-screen select-controller)
               (progress-screen controller-binds)
