@@ -80,6 +80,8 @@
   (ach-egg-christmas)
   (ach-egg-christmas-hundo)
   (ach-egg-christmas-fast)
+
+  (max)
 )
 
 (defenum ach-type :type uint32
@@ -104,8 +106,6 @@
   (:methods
     (new (symbol type) _type_)
     (initialize (_type_) none)
-    (progress (int) none)
-    (unlock ())
   )
 )
 
@@ -530,7 +530,7 @@
   )
 )
 
-(defun ach-unlock ((ach-id id))
+(defun ach-unlock ((id ach-id))
   (when (not (-> *achievements* (the-as int id) failed?))
     (set! (-> *achievements* (the-as int id) unlocked?) #t)
   )

@@ -1,6 +1,7 @@
 ;;-*-Lisp-*-
 (in-package goal)
 (require "engine/ui/progress/progress.gc")
+(require "pc/achievements-h.gc")
 
 #| Code for the progress menu in the PC port. The original code is still loaded, this just has some overriden functions. |#
 
@@ -158,12 +159,12 @@
       :param3 (game-option-menu mod-settings)
     )
 
-    ;; (new 'static 'game-option
-    ;;   :option-type (game-option-type menu)
-    ;;   :name (text-id achievements)
-    ;;   :scale #t
-    ;;   :param3 (game-option-menu achievements)
-    ;; )
+    (new 'static 'game-option
+      :option-type (game-option-type menu)
+      :name (text-id achievements)
+      :scale #t
+      :param3 (game-option-menu achievements)
+    )
 
     (new 'static 'game-option
       :option-type (game-option-type menu)
@@ -268,6 +269,13 @@
       :name (text-id mod-options)
       :scale #t
       :param3 (game-option-menu mod-settings)
+    )
+
+    (new 'static 'game-option
+      :option-type (game-option-type menu)
+      :name (text-id achievements)
+      :scale #t
+      :param3 (game-option-menu achievements)
     )
 
     (new 'static 'game-option
@@ -521,6 +529,89 @@
       :name (text-id back)
       :scale #t
     )
+  )
+)
+
+(define *achievements-menu*
+  (new 'static 'boxed-array :type game-option
+    ( new 'static 'game-option :achievement ( ach-id ach-steel ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-steel-plant ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-steel-klaww ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-steel-robot ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-broke     ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-broke-max ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-bound       ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-bound-hundo ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-speedrun-1     ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-speedrun-2     ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-speedrun-hundo ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-gr-broke ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-gr-bound ) ) 
+    ( new 'static 'game-option :achievement ( ach-id ach-gr-walk  ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-sb-broke    ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-sb-bound    ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-sb-pelican  ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-fj-broke    ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-fj-bound    ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-fj-fish-200 ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-fj-fish-300 ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-fj-fish-500 ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-fj-fish-700 ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-mi-broke  ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-mi-bound  ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-mi-muse   ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-mi-cannon ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-fc-broke ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-fc-bound ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-fc-heat  ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-rv-swamp ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-lpc-broke ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-lpc-bound ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-lpc-match ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-bs-broke  ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-bs-bound  ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-bs-ambush ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-pb-broke  ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-pb-bound  ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-pb-plants ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-pb-race-1 ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-pb-race-2 ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-mp-broke ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-mp-bound ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-mp-race  ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-sc-broke ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-sc-bound ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-sc-dark  ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-sm-broke  ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-sm-bound  ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-sm-shield ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-lt-broke ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-lt-bound ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-lt-heat ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-gmc-broke ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-gmc-bound ) )
+
+    ( new 'static 'game-option :achievement ( ach-id ach-egg-christmas       ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-egg-christmas-hundo ) )
+    ( new 'static 'game-option :achievement ( ach-id ach-egg-christmas-fast  ) )
   )
 )
 
@@ -2264,6 +2355,7 @@
 (defun init-game-options ((obj progress))
   "Set the options for all of the menus."
   ;; start off by making them all invalid
+
   (dotimes (i (progress-screen max))
     (set! (-> *options-remap* i) #f))
   ;; give cheats
@@ -2335,7 +2427,7 @@
   (set! (-> *options-remap* (progress-screen speedrun-options)) *speedrun-options*)
   (set! (-> *options-remap* (progress-screen speedrun-il-options)) *speedrun-il-options*)
   (set! (-> *options-remap* (progress-screen speedrun-cat-ext-options)) *speedrun-cat-ext-options*)
-  (set! (-> *options-remap* (progress-screen achievements)) *mod-options*)
+  (set! (-> *options-remap* (progress-screen achievements)) *achievements-menu*)
   (set! (-> *options-remap* (progress-screen mod-settings)) *mod-options*)
   (set! (-> *options-remap* (progress-screen easter-egg-options)) *easter-egg-options*)
   ;; set default params
@@ -2424,6 +2516,20 @@
   (set! (-> *progress-carousell* aspect-native-choice) (-> *pc-settings* use-vis?))
   ;; scroll stuff!
   (progress-scroll-reset)
+
+  ; Extra setup for achievements
+  (dotimes (i (-> *achievements-menu* length))
+    (let ((ach (-> *achievements-menu* i achievement)))
+      (when ach
+        (set! (-> *achievements-menu* i option-type) (game-option-type achievement))
+        (set! (-> *achievements-menu* i name) (-> *achievements* ach name))
+        (set! (-> *achievements-menu* i desc) (-> *achievements* ach desc))
+
+        (set! (-> *achievements-menu* i scale) #t)
+      )
+    )
+  )
+
   (none))
 
 (defmethod respond-common ((progress progress))
@@ -3819,7 +3925,7 @@
                                       (lookup-text! *common-text* (text-id yes) #f)
                                       (lookup-text! *common-text* (text-id no) #f)))))
               ;; menu option or simple button. just draw its text!
-              (((game-option-type menu) (game-option-type button))
+              (((game-option-type menu) (game-option-type button) (game-option-type achievement))
                 (if (nonzero? (-> options index name))
                   (set! option-str (lookup-text! *common-text* (-> options index name) #f))
                   (set! option-str #f)
@@ -4358,6 +4464,7 @@
             (((progress-screen speedrun-options)) (hide-progress-icons) (draw-notice-screen self) (draw-options self 155 25 0.65))
             (((progress-screen camera-options)
               (progress-screen checkpoint-select)
+              (progress-screen achievements)
               (progress-screen speedrun-il-options)
               (progress-screen speedrun-cat-ext-options))
              ;; camera options lines are a bit too big
@@ -4412,7 +4519,7 @@
               (progress-screen memcard-creating))
              (draw-notice-screen self))
             (((progress-screen save-game-title)) (draw-notice-screen self) (draw-options self 169 15 0.6))
-            (else (format 0 "PROGRESS - You forgot to add a `progress-screen` case to draw options!")))
+            (else (format 0 "PROGRESS - You forgot to add a `progress-screen` case to draw options!~%")))
           (when stats?
             (let* ((v1-98 (cond
                             ((-> self stat-transition) 0)
