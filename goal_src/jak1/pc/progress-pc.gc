@@ -158,6 +158,13 @@
       :param3 (game-option-menu mod-settings)
     )
 
+    ;; (new 'static 'game-option
+    ;;   :option-type (game-option-type menu)
+    ;;   :name (text-id achievements)
+    ;;   :scale #t
+    ;;   :param3 (game-option-menu achievements)
+    ;; )
+
     (new 'static 'game-option
       :option-type (game-option-type menu)
       :name (text-id easter-eggs)
@@ -2328,6 +2335,7 @@
   (set! (-> *options-remap* (progress-screen speedrun-options)) *speedrun-options*)
   (set! (-> *options-remap* (progress-screen speedrun-il-options)) *speedrun-il-options*)
   (set! (-> *options-remap* (progress-screen speedrun-cat-ext-options)) *speedrun-cat-ext-options*)
+  (set! (-> *options-remap* (progress-screen achievements)) *mod-options*)
   (set! (-> *options-remap* (progress-screen mod-settings)) *mod-options*)
   (set! (-> *options-remap* (progress-screen easter-egg-options)) *easter-egg-options*)
   ;; set default params

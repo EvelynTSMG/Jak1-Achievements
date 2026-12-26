@@ -842,6 +842,8 @@
   (egg-christmas-desc #x180b)
 
   ; achievements
+  (achievements #x1bff)
+
   (ach-steel      #x1c00) ; Steel Yourself
   (ach-steel-desc #x1c01) ; Complete the game without taking damage.
 

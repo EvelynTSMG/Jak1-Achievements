@@ -137,6 +137,8 @@
       ; EveBase additions
       (easter-egg-options)
       (mod-settings)
+      ; Mod additions
+      (achievements)
       ;; the last one!
       (max)
     )
