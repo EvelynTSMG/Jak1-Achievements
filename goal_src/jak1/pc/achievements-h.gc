@@ -86,8 +86,8 @@
 
 (defenum ach-type :type uint32
   (instant)  ; Achievement unlocks with a trigger
-  (progress) ; Achievement `progress` increases towards `requirement`. Achievemet unlocks when `= progress requirement`
-  (limit)    ; Achievement `progress` decreases from `requirement` towards zero. Achievement unlocks with a trigger if `< progress requirement`
+  (progress) ; Achievement `progress` increases towards `requirement`. Achievement unlocks when `>= progress requirement`
+  (limit)    ; Achievement `progress` increases towards `requirement`. Achievement unlocks with a trigger. Achievement fails if `>= progress requirement`
 )
 
 (deftype achievement (basic)
@@ -95,36 +95,14 @@
     (id              ach-id) ; ID of the achievement
     (name           text-id) ; Name of the achievement
     (desc           text-id) ; Description of the achievement
+    (requirement       uint) ; Required amount for the achievement
+    (prog-type     ach-type) ; How progress is made in the achievement
     (unlocked?       symbol) ; Whether the achievement has been unlocked
     (failed?         symbol) ; Whether an achievement has been failed and cannot be completed on the current save
-    (prog-type     ach-type) ; How progress is made in the achievement
+    (tracking?       symbol) ; Whether the achievement is being tracked
+    (personal-best     uint) ; The best score of the player
     (progress          uint) ; Current progress towards the achievement
-    (requirement       uint) ; Required amount for the achievement
-    (personal-best     uint) ; Best `progress` when unlock would have been triggered. Limit prog-type only
   )
-
-  (:methods
-    (new (symbol type) _type_)
-    (initialize (_type_) none)
-  )
-)
-
-(defmethod new achievement ((allocation symbol) (type-to-make type))
-  (let ((ach (object-new allocation type-to-make (the-as int (-> type-to-make size)))))
-    (initialize ach)
-
-    ach
-  )
-)
-
-(defmethod initialize ((self achievement))
-  (set! (-> self unlocked?)     #f)
-  (set! (-> self failed?)       #f)
-  (set! (-> self requirement)    1)
-  (set! (-> self progress)       0)
-  (set! (-> self personal-best)  0)
-
-  (none)
 )
 
 (define *achievements*
@@ -530,6 +508,10 @@
   )
 )
 
+(defun ach-get ((id ach-id))
+  (-> *achievements* (the int id))
+)
+
 (defun ach-count-complete ()
   (let ((count 0))
     (dotimes (i (-> *achievements* length))
@@ -547,15 +529,184 @@
 )
 
 (defun ach-unlock ((id ach-id))
-  (when (not (-> *achievements* (the-as int id) failed?))
-    (set! (-> *achievements* (the-as int id) unlocked?) #t)
+  (let ((ach (ach-get id)))
+    (when (not (-> ach failed?))
+      (set! (-> ach unlocked?) #t)
+
+      (case (-> ach prog-type)
+        (((ach-type progress))
+          (max! (-> ach personal-best) (-> ach progress))
+          (min! (-> ach personal-best) (-> ach requirement))
+        )
+
+        (((ach-type limit))
+          (if (< (-> ach personal-best) 0)
+            (min! (-> ach personal-best) (-> ach progress))
+            (set! (-> ach personal-best) (-> ach progress))
+          )
+        )
+      )
+
+      (format #t "Achievement unlocked: #~D~%" (the int id))
+    )
+  )
+
+  (none)
+)
+
+(defun ach-track-start ((id ach-id))
+  (let ((ach (ach-get id)))
+    (when (and
+      (= (-> ach prog-type) (ach-type progress))
+      (-> ach unlocked?)
+    )
+      (return #f)
+    )
+
+    (when (not (-> ach tracking?))
+      (set! (-> ach failed?) #f)
+      (set! (-> ach progress) 0)
+      (set! (-> ach tracking?) #t)
+
+      (format #t "Started tracking: #~D~%" (the int id))
+    )
+  )
+
+  (none)
+)
+
+(defun ach-track-end ((id ach-id))
+  (let ((ach (ach-get id)))
+    (when (-> ach tracking?)
+      (case (-> ach prog-type)
+        (((ach-type instant))
+          (when (not (-> ach failed?))
+            (ach-unlock id)
+          )
+        )
+
+        (((ach-type progress))
+          (max! (-> ach personal-best) (-> ach progress))
+          (min! (-> ach personal-best) (-> ach requirement))
+        )
+
+        (((ach-type limit))
+          (when (and
+            (-> ach failed?)
+            (>= (-> ach progress) (-> ach requirement))
+          )
+            (if (< (-> ach personal-best) 0)
+              (min! (-> ach personal-best) (-> ach progress))
+              (set! (-> ach personal-best) (-> ach progress))
+            )
+          )
+
+          (when (not (-> ach failed?))
+            (ach-unlock id)
+          )
+        )
+      )
+
+      (set! (-> ach tracking?) #f)
+
+      (format #t "Finished tracking: #~D: ~D~%" (the int id) (-> ach progress))
+    )
+  )
+
+  (none)
+)
+
+(defun ach-fail ((id ach-id))
+  (let ((ach (ach-get id)))
+    (set! (-> ach failed?) #t)
+
+    (format #t "Achievement failed: #~D~%" (the int id))
+
+    (when (and
+      (-> ach tracking?)
+      (!= (-> ach prog-type) (ach-type limit))
+    )
+      (ach-track-end id)
+    )
   )
 )
 
-(defun ach-save-all ()
+(defun ach-track-update ((id ach-id) (new-progress uint))
+  (let ((ach (ach-get id)))
+    (when (or
+      (= (-> ach prog-type) (ach-type instant))
+      (not (-> ach tracking?))
+    )
+      (return #f)
+    )
 
+    (set! (-> ach progress) new-progress)
+    
+    (case (-> ach prog-type)
+      (((ach-type progress))
+        (min! (-> ach progress) (-> ach requirement))
+
+        (max! (-> ach personal-best) (-> ach progress))
+        (min! (-> ach personal-best) (-> ach requirement))
+
+        (when (>= (-> ach progress) (-> ach requirement))
+          (set! (-> ach tracking?) #f)
+          (ach-unlock id)
+        )
+      )
+
+      (((ach-type limit))
+        (when (>= (-> ach progress) (-> ach requirement))
+          (ach-fail id)
+        )
+      )
+    )
+
+    (format #t "Achievement updated: #~D, ~D~%" (the int id) (-> ach progress))
+  )
+
+  (none)
+)
+
+(defun ach-save-all ()
+  (none)
 )
 
 (defun ach-load-all ()
+  (none)
+)
 
+(defun ach-init ((ach achievement))
+  (set! (-> ach failed?) #f)
+  (set! (-> ach unlocked?) #f)
+  (set! (-> ach tracking?) #f)
+  
+  (case (-> ach prog-type)
+    (((ach-type instant))
+      (set! (-> ach requirement) -1)
+      
+      (set! (-> ach progress) -1)
+      (set! (-> ach personal-best) -1)
+    )
+
+    (((ach-type progress))
+      (set! (-> ach progress) 0)
+      (set! (-> ach personal-best) 0)
+    )
+
+    (((ach-type limit))
+      (set! (-> ach progress) 0)
+      (set! (-> ach personal-best) -1)
+    )
+  )
+
+  (none)
+)
+
+(defun ach-init-all ()
+  (dotimes (i (-> *achievements* length))
+    (ach-init (-> *achievements* i))
+  )
+
+  (none)
 )
