@@ -1327,6 +1327,14 @@
 
       (set! *camera-look-through-other* 2)
 
+      (ach-track-end (ach-id ach-fj-fish-200))
+
+      (when (-> self hard)
+        (ach-track-end (ach-id ach-fj-fish-300))
+        (ach-track-end (ach-id ach-fj-fish-500))
+        (ach-track-end (ach-id ach-fj-fish-700))
+      )
+
       (cond
         ; If we succeeded
         ((>= (-> self caught) (-> self max-caught))
@@ -1633,14 +1641,36 @@
       (case message
         (('fisher-fish-die)
           (sound-play "fish-miss")
-          (+! (-> self missed) (the-as int (-> block param 0)))
+
+          (let ((old-missed (-> self missed)))
+            (+! (-> self missed) (the-as int (-> block param 0)))
+            (when (and (zero? old-missed) (> (-> self missed) 0))
+              (ach-fail (ach-id ach-fj-fish-200))
+
+              (when (-> self hard)
+                (ach-fail (ach-id ach-fj-fish-300))
+              )
+            )
+          )
+
           (the-as object (-> self missed))
         )
+
         (('fisher-fish-caught)
           (send-event *target* 'bounce)
           (+! (-> self caught) (the-as int (-> block param 0)))
+
+          (ach-track-update (ach-id ach-fj-fish-200) (the uint (-> self caught)))
+
+          (when (-> self hard)
+            (ach-track-update (ach-id ach-fj-fish-300) (the uint (-> self caught)))
+            (ach-track-update (ach-id ach-fj-fish-500) (the uint (-> self caught)))
+            (ach-track-update (ach-id ach-fj-fish-700) (the uint (-> self caught)))
+          )
+
           (the-as object (-> self caught))
         )
+
         (('deadly)
           (go fisher-done)
         )
@@ -1730,6 +1760,14 @@
       (set! (-> self ambient-steady) 0)
       (set! (-> self ambient-sagging) 0)
       (set! (-> self ambient-almost) 0)
+
+      (ach-track-start (ach-id ach-fj-fish-200))
+
+      (when (-> self hard)
+        (ach-track-start (ach-id ach-fj-fish-300))
+        (ach-track-start (ach-id ach-fj-fish-500))
+        (ach-track-start (ach-id ach-fj-fish-700))
+      )
 
       (loop
         (hide-hud-quick)
