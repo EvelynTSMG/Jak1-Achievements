@@ -25,7 +25,7 @@
 
 ;; allocate the game text heap if it isn't already allocated.
 (when (zero? (-> *common-text-heap* base))
-  (kheap-alloc *common-text-heap* (* 64 1024)) ;; changed from 34K -> 64K
+  (kheap-alloc *common-text-heap* (* 96 1024)) ;; changed from 34K -> 64K -> 96K
   )
 
 ;; The game-text-info stores records for each string in the loaded text on the text heap.
