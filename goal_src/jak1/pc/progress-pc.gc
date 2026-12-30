@@ -4148,8 +4148,8 @@
                               (percentage-curr (lerp-scale 0.0 1.0 (the float (-> ach progress)) 0.0 (the float (-> ach requirement))))
                               (percentage-best (lerp-scale 0.0 1.0 (the float (-> ach personal-best)) 0.0 (the float (-> ach requirement))))
                             )
-                              (draw-achievement-bar (- 75 (-> obj left-x-offset)) (+ y-off 10) 7 percentage-curr (new 'static 'rgba :r 253 :g  95 :b 123 :a 255))
-                              (draw-achievement-bar (- 75 (-> obj left-x-offset)) (+ y-off 17) 7 percentage-best (new 'static 'rgba :r 229 :g 255 :b  75 :a 255))
+                              (draw-achievement-bar (- 75 (-> obj left-x-offset)) (+ y-off 10) 14 percentage-curr (new 'static 'rgba :r 253 :g  95 :b 123 :a 255))
+                              (draw-achievement-bar (- 75 (-> obj left-x-offset)) (+ y-off 17)  7 percentage-best (new 'static 'rgba :r 229 :g 255 :b  75 :a 255))
                             )
 
                             (if (> (-> ach personal-best) 0)
