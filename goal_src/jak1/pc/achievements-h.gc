@@ -157,9 +157,15 @@
 
 (defun ach-track-start ((id ach-id))
   (let ((ach (ach-get id)))
-    (when (and
-      (= (-> ach prog-type) (ach-type progress))
-      (-> ach unlocked?)
+    (when (or
+      (and
+        (= (-> ach prog-type) (ach-type progress))
+        (-> ach unlocked?)
+      )
+      (and
+        (= (-> ach prog-type) (ach-type limit))
+        (= (-> ach progress) 0)
+      )
     )
       (return #f)
     )
