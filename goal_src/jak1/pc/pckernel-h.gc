@@ -254,6 +254,7 @@
 (define *pc-temp-string* (new 'global 'string PC_TEMP_STRING_LEN (the string #f)))
 
 (define *pc-temp-string-1* (new 'global 'string 2048 (the string #f)))
+(define *pc-temp-string-2* (new 'global 'string 2048 (the string #f)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;; debug settings

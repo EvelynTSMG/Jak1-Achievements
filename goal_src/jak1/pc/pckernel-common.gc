@@ -668,6 +668,11 @@
   (set! (-> obj pressure-sensitivity-enabled?) (pc-get-pressure-sensitivity-enabled?))
   (set! (-> obj stick-sensitivity) (* 100.0 (pc-get-axis-scale)))
   (update-mouse-controls! obj)
+
+  ; Also load achievements for lack of a better spot to do so
+  (ach-init-all)
+  (ach-load-all)
+
   obj)
 
 (defmethod initialize-eggs ((obj pc-settings))

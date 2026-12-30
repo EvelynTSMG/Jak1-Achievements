@@ -217,8 +217,6 @@
        (set! (-> this level-opened v1-53) (the-as uint 0))
        (nop!)
       )
-
-      (ach-init-all)
     )
 
     (('checkpoint-warp)
