@@ -827,6 +827,15 @@
   0
   (none))
 
+(defun draw-achievement-bar ((x int) (y int) (h int) (progress float) (color rgba))
+  (with-dma-buffer-add-bucket ((buf (-> (current-frame) global-buf)) (bucket-id sprite))
+    (draw-sprite2d-xy buf x y 255 h (new 'static 'rgba :a #x70))
+    (draw-sprite2d-xy buf (+ x 1) (+ y 1) (the int (* 253.0 progress)) (- h 2) color)
+  )
+
+  (none)
+)
+
 (defun print-language-name ((arg0 int) (arg1 font-context) (arg2 int) (arg3 symbol))
   (let ((s5-0 (if arg3 arg2 (- arg2))))
     (+! (-> arg1 origin x) (the float s5-0))

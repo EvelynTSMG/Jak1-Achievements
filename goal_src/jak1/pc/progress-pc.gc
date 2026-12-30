@@ -3001,7 +3001,6 @@
             (nonzero? (-> options (-> progress option-index) achievement))
             (eq? (-> *achievements* (-> options (-> progress option-index) achievement) prog-type) (ach-type instant))
           )
-            (sound-play "cursor-options")
             (return #f)
           )
 
@@ -3292,14 +3291,14 @@
                         (true! (-> *pc-settings* aspect-ratio-auto?))
                       )
 
-                      ((= newx -1.0)
+                      ((= newx -1.0) ; 4x3 ps2
                         (set-aspect! *pc-settings* 4 3)
                         (true! (-> *pc-settings* use-vis?))
                         (set! (-> *setting-control* default aspect-ratio) 'aspect4x3)
                         (set-aspect-ratio 'aspect4x3)
                       )
 
-                      ((= newx -2.0)
+                      ((= newx -2.0) ; 16x9 ps2
                         (set-aspect! *pc-settings* 4 3)
                         (true! (-> *pc-settings* use-vis?))
                         (set! (-> *setting-control* default aspect-ratio) 'aspect16x9)
@@ -3866,7 +3865,7 @@
             (the int
               (+ *PC-PERCENT-X-ADJUST*
                 (-
-                  425.0
+                  438.0
                   (the float
                     (if (< complete 10)
                       93
@@ -3954,12 +3953,13 @@
                             22)))
         (dotimes (index (length options))
           (let (
-                (option-str (the string #f)) ;; the option text
-                (option-desc (the string #f)) ; the option description
-                (option-x 17)
-                (option-y y-off)
-                (locked? #f)
-              )
+            (option-str (the string #f)) ;; the option text
+            (option-desc (the string #f)) ; the option description
+            (option-color (font-color default))
+            (option-x 17)
+            (option-y y-off)
+            (locked? #f)
+          )
             ;; Check if the option should be disabled
             (when (and (nonzero? (-> options index option-disabled-func))
                        (!= (-> options index option-disabled-func) #f)
@@ -3978,7 +3978,7 @@
                                       (lookup-text! *common-text* (text-id yes) #f)
                                       (lookup-text! *common-text* (text-id no) #f)))))
               ;; menu option or simple button. just draw its text!
-              (((game-option-type menu) (game-option-type button) (game-option-type achievement))
+              (((game-option-type menu) (game-option-type button))
                 (if (nonzero? (-> options index name))
                   (set! option-str (lookup-text! *common-text* (-> options index name) #f))
                   (set! option-str #f)
@@ -4077,6 +4077,7 @@
                      (if (= (-> options index slider-show-decimal?) #t)
                        (set! option-str (string-format "~,,1f" (-> (the-as (pointer float) (-> options index value-to-modify)))))
                        (set! option-str (string-format "~D" (the int (-> (the-as (pointer float) (-> options index value-to-modify))))))))
+
                     (((game-option-type on-off) (game-option-type normal-inverted) (game-option-type aspect-native))
                      ;; on-off option or some other toggle. same logic as yes-no. changed to cut down code duping.
                      (let ((on-str (case (-> options index option-type)
@@ -4088,6 +4089,7 @@
                        (if (-> (the-as (pointer symbol) (-> options index value-to-modify)))
                          (set! option-str (string-format "~30L~S~0L ~S" on-str off-str))
                          (set! option-str (string-format "~0L~S ~30L~S" on-str off-str)))))
+
                     ;; the same as yes-no, but we aren't changing an underlying value.
                     (((game-option-type confirmation))
                      (if (-> *progress-state* on-off-backup)
@@ -4099,6 +4101,7 @@
                              (string-format "~0L~S ~30L~S"
                                             (lookup-text! *common-text* (text-id yes) #f)
                                             (lookup-text! *common-text* (text-id no) #f)))))
+
                     (((game-option-type cheat-toggle))
                      (if (-> (the-as (pointer symbol) (-> options index value-to-modify)))
                        (set! option-str
@@ -4109,6 +4112,7 @@
                              (string-format "~0L~S ~30L~S"
                                             (lookup-text! *common-text* (text-id on) #f)
                                             (lookup-text! *common-text* (text-id off) #f)))))
+
                     (((game-option-type binding-assignment))
                      (let ((bind (pc-get-current-bind (-> options index bind-info) *pc-cpp-temp-string*)))
                        (cond
@@ -4116,6 +4120,47 @@
                          ((string= *pc-cpp-temp-string* "unknown")
                           (set! option-str (string-format "~S" (lookup-text! *common-text* (text-id input-opts-binds-unknown) #f))))
                          (else (set! option-str (string-format "~S" *pc-cpp-temp-string*))))))
+                    
+                    (((game-option-type achievement))
+                      ; Depending on the achievement type:
+                      ; - Instant: Not selectable, immediately go back
+                      ; - Progress: Show a progress bar using PB/Req
+                      ; - Limit: Show "progress" bar: "Best: PB/Req" and "Current: Prog/Req"
+                      
+                      (let ((ach (-> *achievements* (-> options index achievement))))
+                        (case (-> ach prog-type)
+                          (((ach-type instant))
+                            (set! (-> obj selected-option) #f)
+                          )
+
+                          (((ach-type progress))
+                            (let (
+                              (percentage (lerp-scale 0.0 1.0 (the float (-> ach personal-best)) 0.0 (the float (-> ach requirement))))
+                            )
+                              (draw-achievement-bar (- 75 (-> obj left-x-offset)) (+ y-off 10) 14 percentage (new 'static 'rgba :r 229 :g 255 :b 75 :a 255))
+                            )
+
+                            (set! option-str (string-format "~D/~D" (-> ach personal-best) (-> ach requirement)))
+                          )
+
+                          (((ach-type limit))
+                            (let (
+                              (percentage-curr (lerp-scale 0.0 1.0 (the float (-> ach progress)) 0.0 (the float (-> ach requirement))))
+                              (percentage-best (lerp-scale 0.0 1.0 (the float (-> ach personal-best)) 0.0 (the float (-> ach requirement))))
+                            )
+                              (draw-achievement-bar (- 75 (-> obj left-x-offset)) (+ y-off 10) 7 percentage-curr (new 'static 'rgba :r 253 :g  95 :b 123 :a 255))
+                              (draw-achievement-bar (- 75 (-> obj left-x-offset)) (+ y-off 17) 7 percentage-best (new 'static 'rgba :r 229 :g 255 :b  75 :a 255))
+                            )
+
+                            (if (> (-> ach personal-best) 0)
+                              (set! option-str (string-format "PB: ~D/~D   NOW: ~D/~D" (-> ach personal-best) (-> ach requirement) (-> ach progress) (-> ach requirement)))
+                              (set! option-str (string-format "~D/~D" (-> ach progress) (-> ach requirement)))
+                            )
+                          )
+                        )
+                      )
+                    )
+
                     ((
                       (game-option-type display-mode)
                       (game-option-type msaa)
@@ -4144,6 +4189,7 @@
                         (set! option-desc (string-format2 (lookup-text! *common-text* (-> *progress-carousell* current-desc-carousell (-> *progress-carousell* selection)) #f)))
                       )
                     )
+
                     (((game-option-type language))
                      ;; language carousell. who knew this could be so complicated.
                      (let ((old-lang (-> obj language-selection))
@@ -4221,6 +4267,24 @@
                     )
                      ;; slider and aspect ratio options just show their text
                      (set! option-str (lookup-text! *common-text* (-> options index name) #f))
+                    )
+                    (((game-option-type achievement))
+                      (if (nonzero? (-> options index name))
+                        (set! option-str (lookup-text! *common-text* (-> options index name) #f))
+                        (set! option-str #f)
+                      )
+
+                      (if (and
+                        (not option-desc)
+                        (nonzero? (-> options index desc))
+                        (= (-> obj option-index) index)
+                      )
+                        (set! option-desc (string-format2 (lookup-text! *common-text* (-> options index desc) #f)))
+                      )
+
+                      (when (-> *achievements* (-> options index achievement) unlocked?)
+                        (set! option-color (font-color green))
+                      )
                     )
                     (((game-option-type unlockable-easter-egg))
                       (if (-> (-> (the (pointer unlockable-easter-egg) (-> options index easter-egg-to-modify))) unlocked?)
@@ -4332,7 +4396,7 @@
                                  (font-color menu-invalid))
                                 ((and (= index (-> obj option-index)) (not (or (progress-scrolling?) (-> obj in-transition))))
                                  (font-color progress-selected))
-                                (else (font-color default))))
+                                (else option-color)))
                   (set! (-> font origin x) (the float (- option-x (-> obj left-x-offset))))
                   (set! (-> font origin y) (the float (the int (* (the float option-y) (if (-> options index scale) f0-23 1.0)))))
                   (set-scale! font (* arg2 f0-23 scroll-amt))
