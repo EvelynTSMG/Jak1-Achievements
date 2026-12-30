@@ -1808,6 +1808,8 @@
   )
 
   :code (behavior ((height-min float) (height-max float) (arg2 surface))
+    (+! (-> *game-info* jumps) 1)
+
     (ja-channel-push! 2 (seconds 0.05))
 
     (ja :group! eichar-jump-ja :num! min)
@@ -1860,6 +1862,8 @@
   :trans (-> target-jump trans)
 
   :code (behavior ((height-min float) (height-max float))
+    (+! (-> *game-info* jumps) 1)
+
     (ja-channel-set! 1)
 
     (ja-no-eval :group! eichar-jump-ja :num! (seek!) :frame-num (ja-aframe 3.0 0))
@@ -1945,6 +1949,8 @@
   )
 
   :code (behavior ((arg0 float) (arg1 float))
+    (+! (-> *game-info* jumps) 1)
+
     (ja-channel-push! 2 (seconds 0.05))
     (effect-control-method-10 (-> self skel effect) 'jump-double -1.0 -1)
 
@@ -2187,6 +2193,8 @@
   )
 
   :code (behavior ((height-min float) (height-max float) (arg2 symbol))
+    (+! (-> *game-info* jumps) 1)
+
     (let (
       (f30-0
         (if (= arg2 'launch)
@@ -3645,6 +3653,8 @@
   )
 
   :code (behavior ((arg0 float) (arg1 float))
+    (+! (-> *game-info* jumps) 1)
+    
     (ja-channel-push! 1 (seconds 0.04))
     (ja :group! eichar-wheel-flip-ja :num! min)
 

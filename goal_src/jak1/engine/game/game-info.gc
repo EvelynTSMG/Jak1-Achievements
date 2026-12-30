@@ -12,6 +12,7 @@
 (require "engine/collide/collide-shape-h.gc")
 (require "engine/debug/debug.gc")
 (require "engine/game/game-info-h.gc")
+(require "pc/achievements-h.gc")
 
 ;; The game-info is the logic for pickups/lives/eco/tasks/collectables/check points/saved data
 ;; The *game-info* object constains the "game state", like how many lives you have etc.
@@ -723,3 +724,67 @@
 
 (defmethod get-health-percent-lost ((this game-info) (arg0 symbol))
   (* 0.25 (the float (get-death-count this #f))))
+
+(defmethod add-jump ((self game-info))
+  (+! (-> self jumps) 1)
+
+  (ach-track-update (ach-id ach-bound)       (-> self jumps))
+  (ach-track-update (ach-id ach-bound-hundo) (-> self jumps))
+
+  (let* (
+    (level
+      (case (-> self current-continue level)
+        (('jungleb) 'jungle)
+        (('sunkenb) 'sunken)
+        (('darkcave 'robocave) 'maincave)
+        (else (-> self current-continue level))
+      )
+    )
+
+    (ach
+      (case level
+        (('training)   (ach-id ach-gr-bound))
+        (('beach)      (ach-id ach-sb-bound))
+        (('jungle)     (ach-id ach-fj-bound))
+        (('misty)      (ach-id ach-mi-bound))
+        (('firecanyon) (ach-id ach-fc-bound))
+        (('sunken)     (ach-id ach-lpc-bound))
+        (('swamp)      (ach-id ach-bs-bound))
+        (('rolling)    (ach-id ach-pb-bound))
+        (('ogre)       (ach-id ach-mp-bound))
+        (('snow)       (ach-id ach-sm-bound))
+        (('maincave)   (ach-id ach-sc-bound))
+        (('lavatube)   (ach-id ach-lt-bound))
+        (('citadel)    (ach-id ach-gmc-bound))
+        (else #f)
+      )
+    )
+
+    (lvl-idx
+      (case level
+        (('training)    0)
+        (('beach)       1)
+        (('jungle)      2)
+        (('misty)       3)
+        (('firecanyon)  4)
+        (('sunken)      5)
+        (('swamp)       6)
+        (('rolling)     7)
+        (('ogre)        8)
+        (('snow)        9)
+        (('maincave)   10)
+        (('lavatube)   11)
+        (('citadel)    12)
+        (else #f)
+      )
+    )
+  )
+    (when ach
+      (+! (-> self jumps-per-level lvl-idx) 1)
+
+      (ach-track-update ach (-> self jumps-per-level lvl-idx))
+    )
+  )
+
+  (none)
+)

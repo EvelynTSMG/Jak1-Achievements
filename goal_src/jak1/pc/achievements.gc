@@ -1,0 +1,408 @@
+;;-*-Lisp-*-
+(in-package goal)
+
+(require "pc/achievements-h.gc")
+(require "engine/ui/text-h.gc")
+
+(define *achievements*
+  (new 'static 'boxed-array :type achievement
+    (new 'static 'achievement
+      :id    (ach-id ach-steel)
+      :name (text-id ach-steel)
+      :desc (text-id ach-steel-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-steel-plant)
+      :name (text-id ach-steel-plant)
+      :desc (text-id ach-steel-plant-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-steel-klaww)
+      :name (text-id ach-steel-klaww)
+      :desc (text-id ach-steel-klaww-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-steel-robot)
+      :name (text-id ach-steel-robot)
+      :desc (text-id ach-steel-robot-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-broke)
+      :name (text-id ach-broke)
+      :desc (text-id ach-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-broke-max)
+      :name (text-id ach-broke-max)
+      :desc (text-id ach-broke-max-desc)
+      :prog-type (ach-type progress)
+      :requirement 86
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-bound)
+      :name (text-id ach-bound)
+      :desc (text-id ach-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 20
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-bound-hundo)
+      :name (text-id ach-bound-hundo)
+      :desc (text-id ach-bound-hundo-desc)
+      :prog-type (ach-type limit)
+      :requirement 50
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-speedrun-1)
+      :name (text-id ach-speedrun-1)
+      :desc (text-id ach-speedrun-1-desc)
+      :prog-type (ach-type limit)
+      :requirement (seconds 7200) ; 2h
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-speedrun-2)
+      :name (text-id ach-speedrun-2)
+      :desc (text-id ach-speedrun-2-desc)
+      :prog-type (ach-type limit)
+      :requirement (seconds 5400) ; 1.5h
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-speedrun-hundo)
+      :name (text-id ach-speedrun-hundo)
+      :desc (text-id ach-speedrun-hundo-desc)
+      :prog-type (ach-type limit)
+      :requirement (seconds 7200) ; 2h
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-gr-broke)
+      :name (text-id ach-gr-broke)
+      :desc (text-id ach-gr-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-gr-bound)
+      :name (text-id ach-gr-bound)
+      :desc (text-id ach-gr-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-gr-walk)
+      :name (text-id ach-gr-walk)
+      :desc (text-id ach-gr-walk-desc)
+      :prog-type (ach-type progress)
+      :requirement 4
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-sb-broke)
+      :name (text-id ach-sb-broke)
+      :desc (text-id ach-sb-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-sb-bound)
+      :name (text-id ach-sb-bound)
+      :desc (text-id ach-sb-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-sb-pelican)
+      :name (text-id ach-sb-pelican)
+      :desc (text-id ach-sb-pelican-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-fj-broke)
+      :name (text-id ach-fj-broke)
+      :desc (text-id ach-fj-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-fj-bound)
+      :name (text-id ach-fj-bound)
+      :desc (text-id ach-fj-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-fj-fish-200)
+      :name (text-id ach-fj-fish-200)
+      :desc (text-id ach-fj-fish-200-desc)
+      :prog-type (ach-type progress)
+      :requirement 200
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-fj-fish-300)
+      :name (text-id ach-fj-fish-300)
+      :desc (text-id ach-fj-fish-300-desc)
+      :prog-type (ach-type progress)
+      :requirement 300
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-fj-fish-500)
+      :name (text-id ach-fj-fish-500)
+      :desc (text-id ach-fj-fish-500-desc)
+      :prog-type (ach-type progress)
+      :requirement 500
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-fj-fish-700)
+      :name (text-id ach-fj-fish-700)
+      :desc (text-id ach-fj-fish-700-desc)
+      :prog-type (ach-type progress)
+      :requirement 700
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-mi-broke)
+      :name (text-id ach-mi-broke)
+      :desc (text-id ach-mi-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-mi-bound)
+      :name (text-id ach-mi-bound)
+      :desc (text-id ach-mi-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-mi-muse)
+      :name (text-id ach-mi-muse)
+      :desc (text-id ach-mi-muse-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-mi-cannon)
+      :name (text-id ach-mi-cannon)
+      :desc (text-id ach-mi-cannon-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-fc-broke)
+      :name (text-id ach-fc-broke)
+      :desc (text-id ach-fc-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-fc-bound)
+      :name (text-id ach-fc-bound)
+      :desc (text-id ach-fc-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-fc-heat)
+      :name (text-id ach-fc-heat)
+      :desc (text-id ach-fc-heat-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-rv-swamp)
+      :name (text-id ach-rv-swamp)
+      :desc (text-id ach-rv-swamp-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-lpc-broke)
+      :name (text-id ach-lpc-broke)
+      :desc (text-id ach-lpc-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-lpc-bound)
+      :name (text-id ach-lpc-bound)
+      :desc (text-id ach-lpc-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-lpc-match)
+      :name (text-id ach-lpc-match)
+      :desc (text-id ach-lpc-match-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-bs-broke)
+      :name (text-id ach-bs-broke)
+      :desc (text-id ach-bs-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-bs-bound)
+      :name (text-id ach-bs-bound)
+      :desc (text-id ach-bs-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-bs-ambush)
+      :name (text-id ach-bs-ambush)
+      :desc (text-id ach-bs-ambush-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-pb-broke)
+      :name (text-id ach-pb-broke)
+      :desc (text-id ach-pb-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-pb-bound)
+      :name (text-id ach-pb-bound)
+      :desc (text-id ach-pb-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-pb-plants)
+      :name (text-id ach-pb-plants)
+      :desc (text-id ach-pb-plants-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-pb-race-1)
+      :name (text-id ach-pb-race-1)
+      :desc (text-id ach-pb-race-1-desc)
+      :prog-type (ach-type instant) ;;TODO: Consider making this progress per ring
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-pb-race-2)
+      :name (text-id ach-pb-race-2)
+      :desc (text-id ach-pb-race-2-desc)
+      :prog-type (ach-type instant) ;;TODO: Consider making this progress per ring
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-mp-broke)
+      :name (text-id ach-mp-broke)
+      :desc (text-id ach-mp-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-mp-bound)
+      :name (text-id ach-mp-bound)
+      :desc (text-id ach-mp-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-mp-race)
+      :name (text-id ach-mp-race)
+      :desc (text-id ach-mp-race-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-sc-broke)
+      :name (text-id ach-sc-broke)
+      :desc (text-id ach-sc-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-sc-bound)
+      :name (text-id ach-sc-bound)
+      :desc (text-id ach-sc-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-sc-dark)
+      :name (text-id ach-sc-dark)
+      :desc (text-id ach-sc-dark-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-sm-broke)
+      :name (text-id ach-sm-broke)
+      :desc (text-id ach-sm-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-sm-bound)
+      :name (text-id ach-sm-bound)
+      :desc (text-id ach-sm-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-sm-shield)
+      :name (text-id ach-sm-shield)
+      :desc (text-id ach-sm-shield-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-lt-broke)
+      :name (text-id ach-lt-broke)
+      :desc (text-id ach-lt-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-lt-bound)
+      :name (text-id ach-lt-bound)
+      :desc (text-id ach-lt-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-lt-heat)
+      :name (text-id ach-lt-heat)
+      :desc (text-id ach-lt-heat-desc)
+      :prog-type (ach-type instant)
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-gmc-broke)
+      :name (text-id ach-gmc-broke)
+      :desc (text-id ach-gmc-broke-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-gmc-bound)
+      :name (text-id ach-gmc-bound)
+      :desc (text-id ach-gmc-bound-desc)
+      :prog-type (ach-type limit)
+      :requirement 5
+    )
+
+    (new 'static 'achievement
+      :id    (ach-id ach-egg-christmas)
+      :name (text-id ach-egg-christmas)
+      :desc (text-id ach-egg-christmas-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-egg-christmas-hundo)
+      :name (text-id ach-egg-christmas-hundo)
+      :desc (text-id ach-egg-christmas-hundo-desc)
+      :prog-type (ach-type instant)
+    )
+    (new 'static 'achievement
+      :id    (ach-id ach-egg-christmas-fast)
+      :name (text-id ach-egg-christmas-fast)
+      :desc (text-id ach-egg-christmas-fast-desc)
+      :prog-type (ach-type limit)
+      :requirement (seconds 7200) ; 2h
+    )
+  )
+)

@@ -478,6 +478,8 @@
              (seconds-per-frame)))
   :code
     (behavior ((arg0 float) (arg1 float))
+      (+! (-> *game-info* jumps) 1)
+
       (ja-channel-push! 2 (seconds 0.12))
       (ja :group! eichar-flut-jump-ja :num! min)
       (ja :chan 1 :group! eichar-flut-jump-forward-ja :num! (chan 0) :frame-interp (-> self control unknown-float122))
@@ -541,6 +543,8 @@
              (seconds-per-frame)))
   :code
     (behavior ((arg0 float) (arg1 float))
+      (+! (-> *game-info* jumps) 1)
+
       (ja-channel-push! 1 (seconds 0.05))
       (ja-no-eval :group! eichar-flut-double-jump-ja :num! (seek!) :frame-num 0.0)
       (until (ja-done? 0)
@@ -1213,6 +1217,8 @@
         exit)
   :code
     (behavior ((arg0 handle))
+      (+! (-> *game-info* jumps) 1)
+
       (set-time! (-> self state-time))
       (set! (-> self control transv quad) (the-as uint128 0))
       (let ((gp-0 (new 'stack-no-clear 'vector)))

@@ -815,6 +815,8 @@
   )
 
   :code (behavior ((height meters))
+    (+! (-> *game-info* jumps) 1)
+
     (let (
       (flip-direction
         (if (rand-vu-percent? 0.5)
@@ -891,6 +893,8 @@
   )
 
   :code (behavior ((height-min meters) (height-max meters))
+    (+! (-> *game-info* jumps) 1)
+
     (sound-play "jump")
     (send-event *camera* 'damp-up)
     (ja :group! eichar-pole-jump-loop-ja :num! min)
@@ -966,6 +970,8 @@
   )
 
   :code (behavior ((height-min meters) (height-max meters))
+    (+! (-> *game-info* jumps) 1)
+
     (sound-play "jump")
     (until (ja-done? 0)
       (suspend)
@@ -1061,6 +1067,8 @@
         exit)
   :code
     (behavior ((arg0 float) (arg1 float))
+      (+! (-> *game-info* jumps) 1)
+
       (ja-channel-set! 1)
       (set-quaternion! (-> self control) (-> self control dir-targ))
       (logclear! (-> self control root-prim prim-core action) (collide-action edgegrab-active edgegrab-cam))

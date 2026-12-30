@@ -31,6 +31,7 @@
   "dma-bucket.o"
   "dma-disasm.o"
   "achievements-h.o"
+  "achievements.o"
   "easter-eggs-h.o"
   "easter-eggs.o"
   "pc-cheats.o" ;; added

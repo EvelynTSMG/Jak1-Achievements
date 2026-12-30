@@ -1933,6 +1933,7 @@
  "entity/entity-table.gc"
  "load/loader.gc"
  "game/task/task-control-h.gc"
+ "pc/achievements-h.gc"
  "game/game-info.gc"
  "game/game-save.gc"
  "game/settings.gc"
@@ -2119,11 +2120,11 @@
 (goal-src "pc/features/autosplit.gc" "autosplit-h" "task-control-h" "progress-static")
 (goal-src "pc/features/speedruns.gc" "speedruns-h" "autosplit-h")
 (goal-src "pc/easter-eggs-h.gc")
-(goal-src "pc/achievements-h.gc")
 (goal-src "pc/pc-cheats.gc" "dma-buffer")
 (goal-src "pc/pckernel-h.gc" "dma-buffer")
 (goal-src "pc/pckernel-impl.gc" "pckernel-h" "pc-cheats" "easter-eggs-h")
 (goal-src "pc/easter-eggs.gc" "easter-eggs-h")
+(goal-src "pc/achievements.gc" "achievements-h")
 (goal-src "pc/util/pc-anim-util.gc" "target-h")
 (goal-src "pc/pckernel-common.gc" "pckernel-impl" "pc-anim-util" "settings" "video" "target-h" "autosplit-h" "speedruns-h")
 (goal-src "pc/pckernel.gc" "pckernel-common")
