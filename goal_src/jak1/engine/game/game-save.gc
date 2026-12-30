@@ -412,7 +412,7 @@
 
     (let ((tag (the-as game-save-tag (&+! tag-ptr 16))))
       (set! (-> tag elt-type) (game-save-elt death-movie-tick))
-      (set! (-> tag elt-count 0))
+      (set! (-> tag elt-count) 0)
       (set! (-> tag user-uint64) (the-as uint (-> this death-movie-tick)))
     )
 
@@ -484,7 +484,7 @@
       (set! (-> tag elt-size) (the-as uint 16))
 
       (&+! tag-ptr 16)
-      (dotimes (task-idx perm-count)
+      (dotimes (task-idx task-count)
         (mem-copy!
           (the-as pointer (the-as game-save-tag tag-ptr))
           (the-as pointer (-> this task-perm-list data task-idx))
@@ -624,7 +624,7 @@
       (&+! tag-ptr 16)
       (dotimes (level-idx 32)
         (set!
-          (-> (the-as (pointer in64)) tag-ptr)
+          (-> (the-as (pointer int64) tag-ptr))
           (-> this enter-level-time level-idx)
         )
         (&+! tag-ptr 8)
@@ -639,7 +639,7 @@
       (&+! tag-ptr 16)
       (dotimes (level-idx 32)
         (set!
-          (-> (the-as (pointer in64)) tag-ptr)
+          (-> (the-as (pointer int64) tag-ptr))
           (-> this in-level-time level-idx)
         )
         (&+! tag-ptr 8)

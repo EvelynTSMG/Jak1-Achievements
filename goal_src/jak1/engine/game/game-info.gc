@@ -198,7 +198,7 @@
      (set! (-> this continue-deaths) 0)
      (set! (-> this fuel-cell-deaths) 0)
      (set! (-> this death-pos length) 0)
-     (set! (-> this jumps) 0)
+     (set! (-> this jumps) 0.0)
      (set-time! (-> this game-start-time))
      (set-time! (-> this fuel-cell-pickup-time))
      (set-time! (-> this continue-time))
