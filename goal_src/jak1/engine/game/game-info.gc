@@ -728,8 +728,8 @@
 (defmethod add-jump ((self game-info))
   (+! (-> self jumps) 1)
 
-  (ach-track-update (ach-id ach-bound)       (-> self jumps))
-  (ach-track-update (ach-id ach-bound-hundo) (-> self jumps))
+  (ach-track-update (ach-id ach-bound)       (the uint (-> self jumps)))
+  (ach-track-update (ach-id ach-bound-hundo) (the uint (-> self jumps)))
 
   (let* (
     (level
@@ -780,9 +780,9 @@
     )
   )
     (when ach
-      (+! (-> self jumps-per-level lvl-idx) 1)
+      (+! (-> self jumps-per-level (the-as int lvl-idx)) 1)
 
-      (ach-track-update ach (-> self jumps-per-level lvl-idx))
+      (ach-track-update (the-as ach-id ach) (the-as uint (-> self jumps-per-level (the-as int lvl-idx))))
     )
   )
 

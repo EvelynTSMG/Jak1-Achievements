@@ -1779,14 +1779,17 @@
 (goal-src "pc/util/knuth-rand.gc" "settings-h")
 
 (goal-src "pc/features/speedruns-h.gc")
+(goal-src "pc/achievements-h.gc")
 
 (goal-src-sequence
- ;; prefix
- "engine/"
+  ;; prefix
+  "engine/"
 
- :deps
- ("$OUT/obj/settings-h.o"
-  "$OUT/obj/speedruns-h.o")
+  :deps(
+    "$OUT/obj/settings-h.o"
+    "$OUT/obj/speedruns-h.o"
+    "$OUT/obj/achievements-h.o"
+  )
 
  "util/capture.gc"
  "debug/memory-usage-h.gc"
@@ -1933,7 +1936,6 @@
  "entity/entity-table.gc"
  "load/loader.gc"
  "game/task/task-control-h.gc"
- "pc/achievements-h.gc"
  "game/game-info.gc"
  "game/game-save.gc"
  "game/settings.gc"

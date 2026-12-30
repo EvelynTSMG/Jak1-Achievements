@@ -105,7 +105,7 @@
   )
 )
 
-(define *achievements* #f)
+(define *achievements* (new 'static 'boxed-array :type achievement :length 0 :allocated-length 59))
 
 (defun ach-get ((id ach-id))
   (-> *achievements* (the int id))
