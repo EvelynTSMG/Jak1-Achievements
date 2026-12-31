@@ -546,7 +546,7 @@
       (racer-buzz 0.4))
   :code
     (behavior ((arg0 float) (arg1 float) (arg2 symbol))
-      (+! (-> *game-info* jumps) 1)
+      (add-jump *game-info*)
 
       (let ((a0-1 (if (< 0.1 (-> self racer hill-value)) 'jump))) (target-racing-jump-anim a0-1 (seconds 0.2))))
   :post

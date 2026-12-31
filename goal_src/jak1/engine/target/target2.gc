@@ -815,7 +815,7 @@
   )
 
   :code (behavior ((height meters))
-    (+! (-> *game-info* jumps) 1)
+    (add-jump *game-info*)
 
     (let (
       (flip-direction
@@ -893,7 +893,7 @@
   )
 
   :code (behavior ((height-min meters) (height-max meters))
-    (+! (-> *game-info* jumps) 1)
+    (add-jump *game-info*)
 
     (sound-play "jump")
     (send-event *camera* 'damp-up)
@@ -970,7 +970,7 @@
   )
 
   :code (behavior ((height-min meters) (height-max meters))
-    (+! (-> *game-info* jumps) 1)
+    (add-jump *game-info*)
 
     (sound-play "jump")
     (until (ja-done? 0)
@@ -1067,7 +1067,7 @@
         exit)
   :code
     (behavior ((arg0 float) (arg1 float))
-      (+! (-> *game-info* jumps) 1)
+      (add-jump *game-info*)
 
       (ja-channel-set! 1)
       (set-quaternion! (-> self control) (-> self control dir-targ))

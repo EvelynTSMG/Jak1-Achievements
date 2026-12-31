@@ -1074,6 +1074,40 @@
     )
   )
 
+  ; Start tracking global achievements
+
+  ; Ground-Bound if there's a chance for PB and game hasn't been completed
+  (when (and
+    (< (-> this jumps) (-> (ach-get (ach-id ach-bound)) personal-best))
+    (= (get-task-status (game-task finalboss-movies)) (task-status unknown))
+  )
+    (ach-track-start (ach-id ach-bound))
+  )
+
+  ; Ground-Bound Completionist if there's a chance for PB and completion < 100%
+  (when (and
+    (< (-> this jumps) (-> (ach-get (ach-id ach-bound-hundo)) personal-best))
+    (< (calculate-completion (the-as progress #f)) 100.0)
+  )
+    (ach-track-start (ach-id ach-bound-hundo))
+    (ach-track-update (ach-id ach-bound-hundo) (the uint (-> this jumps)))
+  )
+
+  ; Going Broke fails if money has been collected
+  (when (> (-> this money-total) 0)
+    (ach-fail (ach-id ach-broke))
+    (ach-fail (ach-id ach-broke-max))
+  )
+
+  ; Going Completely Broke if no orbs have been collected and we have less than 86 fuel cells 
+  (when (and
+    (= (-> this money-total) 0)
+    (< (-> this fuel) 86)
+  )
+    (ach-track-start (ach-id ach-broke-max))
+    (ach-track-update (ach-id ach-broke-max) (the uint (-> this fuel)))
+  )
+
   save
 )
 

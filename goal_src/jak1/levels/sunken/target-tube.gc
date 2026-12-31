@@ -809,7 +809,7 @@
   )
 
   :code (behavior ((height-min float) (height-max float))
-    (+! (-> *game-info* jumps) 1)
+    (add-jump *game-info*)
     
     (ja-channel-push! 1 (seconds 0.05))
     (ja :group! eichar-duck-high-jump-ja :num! (identity (ja-aframe 16.0 0)))
